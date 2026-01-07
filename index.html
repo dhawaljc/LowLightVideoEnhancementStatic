@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low-Light Video Enhancement - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .subtitle {
+            font-size: 1em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .badges {
+            margin-top: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #333;
+            color: white;
+            border-radius: 3px;
+            margin: 0 5px;
+            font-size: 0.85em;
+        }
+
+        .main-card {
+            background: white;
+            padding: 40px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        h3 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        .demo-video {
+            background: #000;
+            border: 1px solid #ddd;
+            margin: 20px 0;
+        }
+
+        .demo-video video {
+            width: 100%;
+            display: block;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-item {
+            border: 1px solid #ddd;
+        }
+
+        .comparison-label {
+            background: #f0f0f0;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-item img {
+            width: 100%;
+            display: block;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-box {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+        }
+
+        .feature-box h4 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #333;
+            color: white;
+            text-decoration: none;
+            border: 1px solid #333;
+            margin: 10px 5px;
+            font-size: 1em;
+        }
+
+        .btn:hover {
+            background: white;
+            color: #333;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #333;
+            color: white;
+        }
+
+        .code-block {
+            background: #f4f4f4;
+            border: 1px solid #ddd;
+            padding: 15px;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .alert {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Low-Light Video Enhancement</h1>
+            <p class="subtitle">Professional web application for enhancing low-light videos using classical image processing</p>
+            <div class="badges">
+                <span class="badge">Python</span>
+                <span class="badge">Flask</span>
+                <span class="badge">OpenCV</span>
+                <span class="badge">Real-time</span>
+            </div>
+        </header>
+
+        <div class="main-card">
+            <!-- Demo Section -->
+            <div class="section">
+                <h2>Live Demo</h2>
+                <div class="alert">
+                    <strong>Note:</strong> This is a static demo page. To use the full application, download and run it locally following the installation instructions below.
+                </div>
+                
+                <h3>Example Results</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <div class="comparison-label">Original (Dark)</div>
+                        <img src="https://via.placeholder.com/600x400/1a1a1a/666666?text=Original+Dark+Video" alt="Original Dark Video">
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-label">Enhanced (Bright)</div>
+                        <img src="https://via.placeholder.com/600x400/333333/cccccc?text=Enhanced+Video" alt="Enhanced Video">
+                    </div>
+                </div>
+                <p style="text-align: center; color: #666; margin-top: 10px;">
+                    <em>Add your own before/after screenshots here</em>
+                </p>
+            </div>
+
+            <!-- Features Section -->
+            <div class="section">
+                <h2>Features</h2>
+                <div class="feature-grid">
+                    <div class="feature-box">
+                        <h4>Two Enhancement Methods</h4>
+                        <p>Adaptive enhancement for mixed lighting and Global enhancement for uniform darkness.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Real-time Comparison</h4>
+                        <p>Side-by-side video playback with synchronized controls.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Adjustable Parameters</h4>
+                        <p>Fine-tune enhancement strength, threshold, and blur size.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Quality Metrics</h4>
+                        <p>View processing statistics including FPS and brightness levels.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Section -->
+            <div class="section">
+                <h2>Performance</h2>
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value">18-30</div>
+                        <div class="stat-label">FPS @ 480p</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">10-15</div>
+                        <div class="stat-label">FPS @ 720p</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">5-8</div>
+                        <div class="stat-label">FPS @ 1080p</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">CPU</div>
+                        <div class="stat-label">Only Processing</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Installation Section -->
+            <div class="section">
+                <h2>Installation & Usage</h2>
+                
+                <h3>1. Clone Repository</h3>
+                <div class="code-block">
+git clone https://github.com/YOUR_USERNAME/low-light-video-enhancement.git
+cd low-light-video-enhancement
+                </div>
+
+                <h3>2. Install Dependencies</h3>
+                <div class="code-block">
+pip install -r requirements.txt
+                </div>
+
+                <h3>3. Run Application</h3>
+                <div class="code-block">
+python app.py
+                </div>
+
+                <h3>4. Open in Browser</h3>
+                <div class="code-block">
+http://localhost:5000
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="https://github.com/YOUR_USERNAME/low-light-video-enhancement" class="btn">View on GitHub</a>
+                    <a href="https://github.com/YOUR_USERNAME/low-light-video-enhancement/archive/refs/heads/main.zip" class="btn btn-secondary">Download ZIP</a>
+                </div>
+            </div>
+
+            <!-- Technical Details Section -->
+            <div class="section">
+                <h2>How It Works</h2>
+                
+                <h3>Adaptive Enhancement</h3>
+                <p>Detection-based method that identifies dark regions and applies selective enhancement:</p>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li>Convert frame to grayscale</li>
+                    <li>Detect dark regions using threshold</li>
+                    <li>Create attention map</li>
+                    <li>Apply Gaussian blur for smooth transitions</li>
+                    <li>Apply gamma correction</li>
+                    <li>Blend enhanced and original frames</li>
+                </ol>
+
+                <h3 style="margin-top: 20px;">Global Enhancement</h3>
+                <p>Faster method that applies uniform brightness adjustment:</p>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li>Build gamma correction lookup table (LUT)</li>
+                    <li>Apply LUT to all pixels uniformly</li>
+                    <li>Output enhanced frame</li>
+                </ol>
+            </div>
+
+            <!-- Links Section -->
+            <div class="section">
+                <h2>Links & Resources</h2>
+                <ul style="margin-left: 20px;">
+                    <li><a href="https://github.com/YOUR_USERNAME/low-light-video-enhancement">GitHub Repository</a></li>
+                    <li><a href="https://github.com/YOUR_USERNAME/low-light-video-enhancement/issues">Report Issues</a></li>
+                    <li><a href="https://github.com/YOUR_USERNAME/low-light-video-enhancement/blob/main/README.md">Documentation</a></li>
+                </ul>
+            </div>
+
+            <!-- Requirements Section -->
+            <div class="section">
+                <h2>Requirements</h2>
+                <ul style="margin-left: 20px;">
+                    <li>Python 3.8 or higher</li>
+                    <li>Flask 3.0.0</li>
+                    <li>OpenCV 4.8.1</li>
+                    <li>NumPy 1.24.3</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>Developed at Texas A&M University | Department of Computer Science and Engineering</p>
+            <p style="margin-top: 10px;">
+                <a href="https://github.com/YOUR_USERNAME/low-light-video-enhancement">GitHub</a> | 
+                <a href="mailto:your.email@example.com">Contact</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
